@@ -18,7 +18,7 @@ Each pull request that touches `openapi.yaml` runs three jobs on the same base a
 
 | Job | Action | Notes |
 |---|---|---|
-| `BloodOAS` | `mddarmawan/bloodoas@v0.10.0` | Prints findings, writes a job summary, posts the Markdown report as a PR comment (`pull-requests: write`), fails on error-level findings. Never uploads specs. |
+| `BloodOAS` | `mddarmawan/bloodoas@v0.11.0` | Prints findings, writes a job summary, posts the Markdown report as a PR comment (`pull-requests: write`), fails on error-level findings. Never uploads specs. |
 | `oasdiff` | `oasdiff/oasdiff-action/breaking@v0` | Runs `oasdiff breaking` with `fail-on: ERR`. `review: false` and an empty `github-token` keep it from uploading the comparison or posting a review link. |
 | `openapi-changes` | `pb33f/openapi-changes@0bced19...` | Runs `openapi-changes` with `fail-on: breaking`, pinned to a reviewed commit as its docs require. Writes a job summary and an artifact report. |
 
