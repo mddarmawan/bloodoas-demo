@@ -1,0 +1,16 @@
+# Policy for the demo workflow. See https://github.com/mddarmawan/bloodoas for all options.
+fail_on: error
+
+rules:
+  operation-removed: error
+  response-removed: error
+  required-request-field-added: error
+  response-property-removed: error
+  property-type-changed: error
+  parameter-required-added: error
+  request-property-removed: error
+  enum-values-removed: error
+  parameter-removed: error
+  nullable-changed: error
+  parameter-location-changed: error
+  request-body-required-added: error
