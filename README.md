@@ -1,6 +1,6 @@
 # bloodoas demo
 
-Sample repository showing [bloodoas](https://github.com/mddarmawan/bloodoas) running as a GitHub
+Sample repository showing [BloodOAS](https://github.com/mddarmawan/bloodoas) running as a GitHub
 Action on pull requests that change an OpenAPI spec, side by side with two other OpenAPI
 compatibility actions.
 
@@ -9,7 +9,7 @@ compatibility actions.
 | File | Purpose |
 |---|---|
 | `openapi.yaml` | Demo Petstore spec (OpenAPI 3.0.3) with `$ref`, `allOf`, enums, nullable fields and parameters |
-| `.github/workflows/compare.yaml` | Pull request workflow with three independent jobs: bloodoas, oasdiff and openapi-changes |
+| `.github/workflows/compare.yaml` | Pull request workflow with three independent jobs: BloodOAS, oasdiff and openapi-changes |
 | `bloodoas.yaml` | Policy file: `fail_on: error` and per-rule levels |
 
 ## The three checks
@@ -18,7 +18,7 @@ Each pull request that touches `openapi.yaml` runs three jobs on the same base a
 
 | Job | Action | Notes |
 |---|---|---|
-| `bloodoas` | `mddarmawan/bloodoas@v0.9.0` | Prints findings, writes a job summary, posts the Markdown report as a PR comment (`pull-requests: write`), fails on error-level findings. Never uploads specs. |
+| `BloodOAS` | `mddarmawan/bloodoas@v0.10.0` | Prints findings, writes a job summary, posts the Markdown report as a PR comment (`pull-requests: write`), fails on error-level findings. Never uploads specs. |
 | `oasdiff` | `oasdiff/oasdiff-action/breaking@v0` | Runs `oasdiff breaking` with `fail-on: ERR`. `review: false` and an empty `github-token` keep it from uploading the comparison or posting a review link. |
 | `openapi-changes` | `pb33f/openapi-changes@0bced19...` | Runs `openapi-changes` with `fail-on: breaking`, pinned to a reviewed commit as its docs require. Writes a job summary and an artifact report. |
 
@@ -33,7 +33,7 @@ Compare the check results on the same pull request:
 The three tools implement different rule sets and output formats, so counts and wording differ.
 The jobs are independent on purpose: each tool reports its own pass or fail status on the PR.
 
-Benchmarks for bloodoas against the two CLIs (wall time, memory, binary size) live in the
+Benchmarks for BloodOAS against the two CLIs (wall time, memory, binary size) live in the
 [bloodoas repository](https://github.com/mddarmawan/bloodoas#benchmark) and are reproducible with
 `bench/run.sh`.
 
@@ -47,7 +47,7 @@ Open a pull request that changes `openapi.yaml`, for example:
 - drop an enum value from `status`
 - set `nullable: false` on `created_at`
 
-The bloodoas check fails and lists each finding. To make the revision compatible locally:
+The BloodOAS check fails and lists each finding. To make the revision compatible locally:
 
 ```sh
 bloodoas fix origin/main:openapi.yaml openapi.yaml -o openapi.fixed.yaml
