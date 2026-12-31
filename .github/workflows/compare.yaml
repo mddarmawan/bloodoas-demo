@@ -1,0 +1,58 @@
+name: OpenAPI compatibility comparison
+
+on:
+  pull_request:
+    paths:
+      - "openapi.yaml"
+      - "bloodoas.yaml"
+      - "bloodoas.bless.yaml"
+      - ".github/workflows/compare.yaml"
+
+permissions:
+  contents: read
+
+jobs:
+  bloodoas:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check OpenAPI compatibility (bloodoas)
+        uses: mddarmawan/bloodoas@v0.9.0
+        with:
+          base: origin/${{ github.base_ref }}:openapi.yaml
+          revision: openapi.yaml
+
+  oasdiff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check for breaking changes (oasdiff)
+        uses: oasdiff/oasdiff-action/breaking@v0
+        with:
+          base: origin/${{ github.base_ref }}:openapi.yaml
+          revision: HEAD:openapi.yaml
+          fail-on: ERR
+          review: false
+          github-token: ""
+
+  openapi-changes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare OpenAPI documents (openapi-changes)
+        uses: pb33f/openapi-changes@0bced19ac25018587ebffe4119ab29b82d1b1e33
+        with:
+          spec: openapi.yaml
+          base: ${{ github.event.pull_request.base.sha }}
+          head: ${{ github.event.pull_request.head.sha }}
+          fail-on: breaking
