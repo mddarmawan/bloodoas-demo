@@ -23,7 +23,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Check OpenAPI compatibility (BloodOAS)
-        uses: mddarmawan/bloodoas@v0.20.0
+        uses: mddarmawan/bloodoas@v0.21.0
         with:
           base: origin/${{ github.base_ref }}:openapi.yaml
           revision: openapi.yaml
