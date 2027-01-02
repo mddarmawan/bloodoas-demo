@@ -53,20 +53,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Pet'
-        '404':
-          description: Not found
-    delete:
-      summary: Delete a pet
-      responses:
-        '204':
-          description: Deleted
-        '404':
-          description: Not found
 components:
   schemas:
     NewPet:
       type: object
-      required: [name]
+      required: [name, status]
       properties:
         name:
           type: string
@@ -74,7 +65,7 @@ components:
           type: string
         status:
           type: string
-          enum: [available, pending, sold]
+          enum: [available, pending]
     Pet:
       allOf:
         - $ref: '#/components/schemas/NewPet'
@@ -85,4 +76,4 @@ components:
               type: string
             created_at:
               type: string
-              nullable: true
+              nullable: false
