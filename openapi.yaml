@@ -62,6 +62,12 @@ paths:
           description: Deleted
         '404':
           description: Not found
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Service is healthy
 components:
   schemas:
     NewPet:
@@ -75,6 +81,8 @@ components:
         status:
           type: string
           enum: [available, pending, sold]
+        notes:
+          type: string
     Pet:
       allOf:
         - $ref: '#/components/schemas/NewPet'
